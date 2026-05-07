@@ -1,0 +1,19 @@
+{
+  "name": "Frostmourne",
+  "description": "A legendary sword made by Dwarfs.",
+  "image": "ipfs://QmSJFJz2Z392Z8bt7omdiWNRq8ceqeXntgGxoK3UbmWDNe",
+  "attributes": [
+    {
+      "trait_type": "Damage",
+      "value": 10000
+    },
+    {
+      "trait_type": "Rarity",
+      "value": "Legendary"
+    },
+    {
+      "trait_type": "Element",
+      "value": "Ice"
+    }
+  ]
+}
