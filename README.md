@@ -1,66 +1,181 @@
-## Foundry
+# Foundry Sword NFT
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A simple ERC721 NFT smart contract built using Solidity, Foundry, and OpenZeppelin.
 
-Foundry consists of:
+This project demonstrates:
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+- ERC721 NFT creation
+- IPFS metadata integration
+- Owner-restricted minting
+- Foundry deployment scripts
+- Smart contract testing
+- Local blockchain deployment using Anvil
 
-## Documentation
+---
 
-https://book.getfoundry.sh/
+# Features
 
-## Usage
+- ERC721 NFT standard
+- Metadata stored on IPFS
+- Safe minting
+- Automatic token ID generation
+- Owner-only minting access
+- Foundry test suite
+- Local deployment support with Anvil
 
-### Build
+---
 
-```shell
-$ forge build
+# Tech Stack
+
+- Solidity ^0.8.27
+- Foundry
+- OpenZeppelin Contracts
+- Anvil
+- IPFS
+
+---
+
+# Project Structure
+
+```bash
+src/
+ └── SwordNFT.sol
+
+script/
+ └── DeploySword.s.sol
+
+test/
+ └── SwordTest.t.sol
 ```
 
-### Test
+---
 
-```shell
-$ forge test
+# Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Foundry-Sword-NFT.git
 ```
 
-### Format
+Enter project folder:
 
-```shell
-$ forge fmt
+```bash
+cd Foundry-Sword-NFT
 ```
 
-### Gas Snapshots
+Install dependencies:
 
-```shell
-$ forge snapshot
+```bash
+forge install
 ```
 
-### Anvil
+---
 
-```shell
-$ anvil
+# Build Contract
+
+```bash
+forge build
 ```
 
-### Deploy
+---
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+# Run Tests
+
+```bash
+forge test
 ```
 
-### Cast
+Verbose mode:
 
-```shell
-$ cast <subcommand>
+```bash
+forge test -vv
 ```
 
-### Help
+---
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+# Start Local Blockchain
+
+```bash
+anvil
 ```
+
+---
+
+# Deploy Contract
+
+```bash
+forge script script/DeploySword.s.sol:DeploySword \
+--rpc-url http://127.0.0.1:8545 \
+--private-key YOUR_PRIVATE_KEY \
+--broadcast
+```
+
+---
+
+# Mint NFT
+
+```bash
+cast send CONTRACT_ADDRESS \
+"safeMint(address)" \
+YOUR_WALLET_ADDRESS \
+--private-key YOUR_PRIVATE_KEY \
+--rpc-url http://127.0.0.1:8545
+```
+
+---
+
+# NFT Metadata
+
+Metadata is stored on IPFS.
+
+Example token URI:
+
+```text
+ipfs://Qmcy6xASe3o4GHmchCXXQAeH1WkRtVxt6TcfA1aRAcT783
+```
+
+---
+
+# Smart Contract Overview
+
+The `Sword` contract includes:
+
+- ERC721 NFT functionality
+- IPFS metadata support
+- Owner-restricted minting
+- Automatic token ID tracking
+
+---
+
+# Learning Goals
+
+This project was created to learn:
+
+- Solidity smart contract development
+- NFT standards
+- Foundry workflow
+- OpenZeppelin integration
+- Smart contract testing
+- Local blockchain deployment
+
+---
+
+# Future Improvements
+
+Possible future upgrades:
+
+- Public minting
+- Mint price
+- Max supply
+- NFT reveal system
+- ERC2981 royalties
+- Whitelist minting
+- Randomized traits
+- Frontend integration
+
+---
+
+# License
+
+MIT
